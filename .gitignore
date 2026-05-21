@@ -1,0 +1,47 @@
+# Python/cache artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+
+# OS/editor artifacts
+.DS_Store
+.vscode/
+.idea/
+
+# Local AutoDL/system files
+.autodl/
+autodl-pub
+miniconda3/
+Miniconda3-*.sh
+
+# Datasets/downloads/checkpoints/model weights
+data/
+datasets/
+downloads/
+tf-logs/
+checkpoints*/
+*/checkpoints/
+*/dataset/
+*/tmp_calvin/
+*/pretrained_models/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+*.zip
+*.tar
+*.tar.gz
+
+# Training/evaluation outputs
+outputs/
+eval_logs/
+evaluation_results/
+wandb/
+runs/
+*.log
+*.pid
+nohup.out

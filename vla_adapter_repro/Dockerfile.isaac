@@ -1,0 +1,64 @@
+# ============================================================
+# Dockerfile for VLA Adapter Training with Isaac Gym (CUDA 11.7)
+# ============================================================
+FROM nvidia/cuda:11.7.1-runtime-ubuntu22.04
+
+# 避免交互式 tzdata 配置
+ENV DEBIAN_FRONTEND=noninteractive
+
+# 系统依赖
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    python3.10 \
+    python3.10-dev \
+    python3-pip \
+    python3-venv \
+    libgl1-mesa-glx \
+    libglib2.0-0 \
+    libegl1-mesa \
+    libgomp1 \
+    libxrender1 \
+    libxtst6 \
+    libxi6 \
+    libxkbcommon-x11-0 \
+    libsm6 \
+    wget \
+    git \
+    build-essential \
+    cmake \
+    && rm -rf /var/lib/apt/lists/*
+
+# 设置 Python 3.10 为默认
+RUN update-alternatives --install /usr/bin/python python /usr/bin/python3.10 1
+RUN python -m ensurepip --upgrade
+RUN python -m pip install --upgrade pip setuptools wheel
+
+# 创建工作目录
+WORKDIR /workspace
+
+# ---------- 1. 安装 Isaac Gym ----------
+# 你需要将 isaacgym python sdk 放在构建上下文中
+# 这里假设 isaacgym/ 目录与 Dockerfile 同级
+COPY isaacgym/ /root/isaacgym/
+RUN cd /root/isaacgym/python && pip install -e .
+
+# ---------- 2. 安装 PyTorch (CUDA 11.7) ----------
+RUN pip install torch==1.13.1+cu117 torchvision==0.14.1+cu117 \
+    --index-url https://download.pytorch.org/whl/cu117
+
+# ---------- 3. 安装项目 Python 依赖 ----------
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+
+# ---------- 4. 复制项目代码 ----------
+COPY . /workspace/vla_adapter_repro
+
+# ---------- 5. 确保 legged_gym 环境在正确位置 ----------
+# 如果 pursuit-evasion 环境在宿主机上，确保挂载到正确路径
+
+WORKDIR /workspace/vla_adapter_repro
+
+# 设置 headless 渲染所需
+ENV DISPLAY=:0
+ENV PYTHONPATH=/workspace/vla_adapter_repro:/root/isaacgym/python:${PYTHONPATH}
+
+CMD ["bash"]

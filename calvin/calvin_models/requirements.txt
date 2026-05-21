@@ -1,0 +1,36 @@
+cmake>=3.28
+wheel>=0.41
+
+numpy>=1.26
+scipy>=1.11
+
+hydra-core>=1.3.2
+hydra-colorlog>=1.2.0
+omegaconf>=2.3.0
+
+matplotlib>=3.8
+opencv-python>=4.9
+plotly>=5.20
+
+# 深度学习（已适配 Python 3.13）
+torch>=2.2
+torchvision>=0.17
+pytorch-lightning>=2.2
+lightning>=2.2
+
+# 其他
+MulticoreTSNE>=0.1
+gitpython>=3.1.40
+sentence-transformers>=2.6
+
+gym==0.26.2
+moviepy>=1.0.3
+tqdm>=4.66
+termcolor>=2.4
+wandb>=0.16
+
+# 替代 pyhash
+xxhash>=3.4.1
+
+# 构建工具（避免旧版本炸）
+setuptools>=68
